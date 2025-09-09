@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ethereum Balance Checker</title>
+    <meta name="description" content="Simple ETH balance checker using MetaMask and ethers.js" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <header class="card__header">
+          <div class="title-row">
+            <h1>Ethereum Balance Checker</h1>
+            <span class="tag">ethers.js</span>
+          </div>
+          <p class="subtitle">Connect your wallet to view your ETH balance and check any address.</p>
+        </header>
+
+        <div id="errorBox" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <section class="section">
+          <div class="row">
+            <button id="connectButton" class="button button--primary">
+              Connect MetaMask
+            </button>
+            <button id="disconnectButton" class="button hidden">
+              Disconnect
+            </button>
+            <span id="status" class="status muted">Not connected</span>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="info">
+            <div class="info__item">
+              <span class="label">Connected address</span>
+              <code id="connectedAddress" class="code">—</code>
+            </div>
+            <div class="info__item">
+              <span class="label">Your ETH balance</span>
+              <div class="balance">
+                <span id="connectedBalance" class="balance__value">—</span>
+                <span class="balance__unit">ETH</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section class="section">
+          <h2>Lookup another address</h2>
+          <div class="input-row">
+            <input
+              id="lookupAddress"
+              type="text"
+              class="input"
+              placeholder="Enter an Ethereum address (0x...)"
+              spellcheck="false"
+              autocomplete="off"
+              inputmode="text"
+            />
+            <button id="checkBalanceButton" class="button" disabled>
+              Check Balance
+            </button>
+          </div>
+          <div class="lookup-result">
+            <span class="label">Address balance</span>
+            <div class="balance">
+              <span id="lookupBalance" class="balance__value">—</span>
+              <span class="balance__unit">ETH</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="card__footer">
+          <p class="muted small">
+            Requires MetaMask. Read-only calls use your wallet's RPC; no funds are moved.
+          </p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ethers.js via CDN (v6 UMD build) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/ethers@6.11.1/dist/ethers.umd.min.js"></script>
+    <script defer src="script.js"></script>
+  </body>
+</html>
